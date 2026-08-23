@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBUILD GROUP DESIGN</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --black:#0a0a0a;
+    --dark:#111111;
+    --gray:#777;
+    --light:#f4f4f2;
+    --white:#ffffff;
+    --border:#242424;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:var(--black);
+    color:white;
+    overflow-x:hidden;
+}
+
+button{
+    font-family:inherit;
+}
+
+.app{
+    min-height:100vh;
+    display:flex;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:260px;
+    min-height:100vh;
+    border-right:1px solid var(--border);
+    padding:35px 25px;
+    position:fixed;
+    left:0;
+    top:0;
+    background:#080808;
+    z-index:10;
+}
+
+.logo{
+    font-size:18px;
+    font-weight:700;
+    letter-spacing:5px;
+    margin-bottom:70px;
+}
+
+.logo span{
+    color:#777;
+}
+
+.menu-title{
+    color:#555;
+    font-size:10px;
+    letter-spacing:2px;
+    margin-bottom:15px;
+}
+
+.nav-btn{
+    width:100%;
+    background:none;
+    color:#888;
+    border:none;
+    text-align:left;
+    padding:15px 0;
+    font-size:12px;
+    letter-spacing:2px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.nav-btn:hover,
+.nav-btn.active{
+    color:white;
+}
+
+.bottom-info{
+    position:absolute;
+    bottom:30px;
+    color:#444;
+    font-size:9px;
+    line-height:1.8;
+    letter-spacing:1px;
+}
+
+/* CONTENT */
+
+.content{
+    margin-left:260px;
+    width:calc(100% - 260px);
+    min-height:100vh;
+}
+
+.page{
+    display:none;
+    min-height:100vh;
+    padding:55px;
+}
+
+.page.active{
+    display:block;
+}
+
+/* HERO */
+
+.hero{
+    min-height:calc(100vh - 110px);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.small{
+    color:#777;
+    font-size:10px;
+    letter-spacing:4px;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:clamp(45px,8vw,110px);
+    line-height:.9;
+    font-weight:500;
+    letter-spacing:-5px;
+    max-width:900px;
+}
+
+.hero h1 span{
+    color:#666;
+}
+
+.hero-text{
+    margin-top:35px;
+    max-width:500px;
+    color:#777;
+    font-size:13px;
+    line-height:1.8;
+}
+
+.project-info{
+    margin-top:60px;
+    display:flex;
+    gap:60px;
+    flex-wrap:wrap;
+}
+
+.info-box p:first-child{
+    color:#555;
+    font-size:9px;
+    letter-spacing:2px;
+    margin-bottom:8px;
+}
+
+.info-box p:last-child{
+    font-size:13px;
+}
+
+/* PAGE HEADER */
+
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    margin-bottom:50px;
+}
+
+.page-header h2{
+    font-size:48px;
+    font-weight:400;
+    letter-spacing:-2px;
+}
+
+.page-header p{
+    color:#666;
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+/* ROOMS */
+
+.rooms{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:2px;
+}
+
+.room-card{
+    height:300px;
+    background:#111;
+    border:1px solid #1d1d1d;
+    position:relative;
+    cursor:pointer;
+    overflow:hidden;
+    transition:.4s;
+}
+
+.room-card:hover{
+    transform:translateY(-5px);
+    border-color:#555;
+}
+
+.room-preview{
+    position:absolute;
+    inset:0;
+    background-size:cover;
+    background-position:center;
+    opacity:.55;
+    transition:.5s;
+    display:block;
+}
+
+.room-preview img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.room-card:hover .room-preview{
+    opacity:.8;
+    transform:scale(1.05);
+}
+
+.room-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        transparent 35%,
+        rgba(0,0,0,.9)
+    );
+}
+
+.room-content{
+    position:absolute;
+    bottom:25px;
+    left:25px;
+    right:25px;
+}
+
+.room-number{
+    color:#777;
+    font-size:9px;
+    letter-spacing:3px;
+}
+
+.room-name{
+    margin-top:8px;
+    font-size:22px;
+    letter-spacing:-.5px;
+}
+
+/* ROOM VIEW */
+
+.back-btn{
+    background:none;
+    border:none;
+    color:#777;
+    cursor:pointer;
+    letter-spacing:2px;
+    font-size:10px;
+    margin-bottom:35px;
+}
+
+.back-btn:hover{
+    color:white;
+}
+
+.room-title{
+    font-size:60px;
+    font-weight:400;
+    letter-spacing:-3px;
+    margin-bottom:35px;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:4px;
+}
+
+.gallery img{
+    width:100%;
+    height:500px;
+    object-fit:cover;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.gallery img:hover{
+    opacity:.8;
+}
+
+/* ADMIN */
+
+.admin{
+    margin-top:70px;
+    border-top:1px solid #222;
+    padding-top:30px;
+}
+
+.admin-title{
+    font-size:10px;
+    letter-spacing:3px;
+    color:#666;
+    margin-bottom:20px;
+}
+
+.admin-controls{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.input{
+    background:#111;
+    border:1px solid #292929;
+    color:white;
+    padding:13px 15px;
+    outline:none;
+}
+
+.save-btn{
+    background:white;
+    color:black;
+    border:none;
+    padding:13px 25px;
+    cursor:pointer;
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+/* MODAL */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.96);
+    z-index:100;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+.modal.active{
+    display:flex;
+}
+
+.modal img{
+    max-width:95%;
+    max-height:90vh;
+    object-fit:contain;
+}
+
+.close{
+    position:absolute;
+    top:25px;
+    right:30px;
+    font-size:30px;
+    color:#777;
+    cursor:pointer;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    .sidebar{
+        width:100%;
+        min-height:auto;
+        height:70px;
+        padding:0 20px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        border-right:none;
+        border-bottom:1px solid #222;
+    }
+
+    .logo{
+        margin:0;
+    }
+
+    .menu-title,
+    .bottom-info{
+        display:none;
+    }
+
+    .nav{
+        display:flex;
+        gap:18px;
+    }
+
+    .nav-btn{
+        width:auto;
+        padding:10px 0;
+        font-size:9px;
+    }
+
+    .content{
+        margin-left:0;
+        width:100%;
+        padding-top:70px;
+    }
+
+    .page{
+        padding:30px 20px;
+    }
+
+    .hero h1{
+        font-size:55px;
+    }
+
+    .rooms{
+        grid-template-columns:1fr;
+    }
+
+    .gallery{
+        grid-template-columns:1fr;
+    }
+
+    .gallery img{
+        height:350px;
+    }
+
+    .page-header h2{
+        font-size:38px;
+    }
+
+    .room-title{
+        font-size:45px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div>
+
+        <div class="logo">
+            A<span>R</span>CH
+        </div>
+
+        <nav class="nav">
+
+            <button
+                class="nav-btn active"
+                onclick="showPage('home',this)">
+                Главное
+            </button>
+
+            <button
+                class="nav-btn"
+                onclick="showPage('visual',this)">
+                Визуализация
+            </button>
+
+        </nav>
+
+    </div>
+
+    <div class="bottom-info">
+        ARCHITECTURE / INTERIOR<br>
+        PRIVATE PROJECT SYSTEM<br>
+        © 2026
+    </div>
+
+</aside>
+
+
+<main class="content">
+
+<!-- GLAVNI -->
+
+<section id="home" class="page active">
+
+    <div class="hero">
+
+        <div class="small">
+            ИНДИВИДУАЛЬНЫЙ ПРОЕКТ ИНТЕРЬЕРА
+        </div>
+
+        <h1>
+            РЕЗИДЕНЦИЯ<br>
+            <span>ПРОЕКТ 028-26</span>
+        </h1>
+
+        <p class="hero-text">
+            Индивидуальный проект дизайна интерьера. Визуализации, материалы и рабочая документация собраны в едином профессиональном пространстве проекта.
+        </p>
+
+        <div class="project-info">
+
+            <div class="info-box">
+                <p>Клиент</p>
+                <p id="clientName">Abdulla aka</p>
+            </div>
+
+            <div class="info-box">
+                <p>Дизайнер</p>
+                <p>NBUILT GRUOP</p>
+            </div>
+
+            <div class="info-box">
+                <p>Процесс</p>
+                <p>В ПРОЦЕССЕ РЕАЛИЗАЦИИ</p>
+            </div>
+
+        </div>
+
+        <div class="admin">
+
+            <div class="admin-title">
+               НАСТРОЙКИ ПРОЕКТА
+            </div>
+
+            <div class="admin-controls">
+
+                <input
+                    id="clientInput"
+                    class="input"
+                    placeholder="Abdulla aka"
+                >
+
+                <input
+                    id="projectInput"
+                    class="input"
+                    placeholder="Номер проекта"
+                >
+
+                <button
+                    class="save-btn"
+                    onclick="saveProject()">
+                    Сохранит
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- VIZUALIZATSIYA -->
+
+<section id="visual" class="page">
+
+    <div id="roomsPage">
+
+        <div class="page-header">
+
+            <div>
+
+                <div class="small">
+                    028 / VISUALIZATION
+                </div>
+
+                <h2>
+                    Визуализация
+                </h2>
+
+            </div>
+
+            <p>
+                ROOMS / INTERIOR
+            </p>
+
+        </div>
+
+        <div class="rooms" id="rooms">
+
+            <!-- ХОЛЛ -->
+            <div class="room-card" data-room="1" onclick="openRoom(1)">
+
+                <div class="room-preview">
+                    <img src="https://i.postimg.cc/L8W7sbzQ/Holl-1.jpg" alt="Холл">
+                </div>
+
+                <div class="room-overlay"></div>
+
+                <div class="room-content">
+
+                    <div class="room-number">
+                        01
+                    </div>
+
+                    <div class="room-name">
+                        Холл
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- КУХНЯ -->
+            <div class="room-card" data-room="2" onclick="openRoom(2)">
+
+                <div class="room-preview">
+                    <img src="https://i.postimg.cc/FscThHTW/Kuhna-1.jpg" alt="Кухня">
+                </div>
+
+                <div class="room-overlay"></div>
+
+                <div class="room-content">
+
+                    <div class="room-number">
+                        02
+                    </div>
+
+                    <div class="room-name">
+                        Кухня
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- СПАЛЬНЯ -->
+            <div class="room-card" data-room="3" onclick="openRoom(3)">
+
+                <div class="room-preview">
+                    <img src="https://i.postimg.cc/QdF1j4NL/Spal'na-1.jpg" alt="Спальня">
+                </div>
+
+                <div class="room-overlay"></div>
+
+                <div class="room-content">
+
+                    <div class="room-number">
+                        03
+                    </div>
+
+                    <div class="room-name">
+                        Спальня
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- САНУЗЕЛ -->
+            <div class="room-card" data-room="4" onclick="openRoom(4)">
+
+                <div class="room-preview">
+                    <img src="https://i.postimg.cc/wBhVdf2G/Sanuzel-1.jpg" alt="Санузел">
+                </div>
+
+                <div class="room-overlay"></div>
+
+                <div class="room-content">
+
+                    <div class="room-number">
+                        04
+                    </div>
+
+                    <div class="room-name">
+                        Санузел
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+    <!-- ROOM DETAIL -->
+
+    <div
+        id="roomDetail"
+        style="display:none">
+
+        <button
+            class="back-btn"
+            onclick="backToRooms()">
+            ← BARCHA XONALAR
+        </button>
+
+        <div class="small">
+            INTERIOR VISUALIZATION
+        </div>
+
+        <h2
+            id="roomTitle"
+            class="room-title">
+            XONA
+        </h2>
+
+
+        <!-- 1. HOL — 4 TA RASM -->
+        <div
+            id="gallery1"
+            class="gallery"
+            style="display:none">
+            <!-- will be filled by JS -->
+        </div>
+
+
+        <!-- 2. KUHNYA — 4 TA RASM -->
+        <div
+            id="gallery2"
+            class="gallery"
+            style="display:none">
+            <!-- will be filled by JS -->
+        </div>
+
+
+        <!-- 3. SPALNYA — 7 TA RASM -->
+        <div
+            id="gallery3"
+            class="gallery"
+            style="display:none">
+            <!-- will be filled by JS -->
+        </div>
+
+
+        <!-- 4. SANUZEL — 6 TA RASM -->
+        <div
+            id="gallery4"
+            class="gallery"
+            style="display:none">
+            <!-- will be filled by JS -->
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+</div>
+
+
+<!-- IMAGE MODAL -->
+
+<div
+    id="imageModal"
+    class="modal">
+
+    <div id="modalClose" class="close">
+        ×
+    </div>
+
+    <img id="modalImage" alt="Enlarged image">
+
+</div>
+
+
+<script>
+
+let currentRoom = null;
+
+/* =====================================================
+   PAGE NAVIGATION
+===================================================== */
+
+function showPage(page,button){
+
+    document.querySelectorAll(".page")
+        .forEach(p => p.classList.remove("active"));
+
+    document.getElementById(page)
+        .classList.add("active");
+
+    document.querySelectorAll(".nav-btn")
+        .forEach(b => b.classList.remove("active"));
+
+    if(button){
+        button.classList.add("active");
+    }
+
+    if(page === "visual"){
+        backToRooms();
+    }
+
+}
+
+
+/* =====================================================
+   ROOM NAVIGATION
+===================================================== */
+
+function openRoom(id){
+
+    currentRoom = id;
+
+    document.getElementById("roomsPage")
+        .style.display = "none";
+
+    document.getElementById("roomDetail")
+        .style.display = "block";
+
+
+    document.getElementById("gallery1")
+        .style.display = "none";
+
+    document.getElementById("gallery2")
+        .style.display = "none";
+
+    document.getElementById("gallery3")
+        .style.display = "none";
+
+    document.getElementById("gallery4")
+        .style.display = "none";
+
+
+    if(id === 1){
+
+        document.getElementById("roomTitle")
+            .innerText = "Холл";
+
+        document.getElementById("gallery1")
+            .style.display = "grid";
+
+    }
+
+
+    if(id === 2){
+
+        document.getElementById("roomTitle")
+            .innerText = "Кухня";
+
+        document.getElementById("gallery2")
+            .style.display = "grid";
+
+    }
+
+
+    if(id === 3){
+
+        document.getElementById("roomTitle")
+            .innerText = "Спальня";
+
+        document.getElementById("gallery3")
+            .style.display = "grid";
+
+    }
+
+
+    if(id === 4){
+
+        document.getElementById("roomTitle")
+            .innerText = "Санузел";
+
+        document.getElementById("gallery4")
+            .style.display = "grid";
+
+    }
+
+}
+
+
+/* =====================================================
+   BACK
+===================================================== */
+
+function backToRooms(){
+
+    document.getElementById("roomsPage")
+        .style.display = "block";
+
+    document.getElementById("roomDetail")
+        .style.display = "none";
+
+    currentRoom = null;
+
+}
+
+
+/* =====================================================
+   IMAGE MODAL
+   - click on a gallery image opens modal
+   - clicking outside the image or the close button closes it
+   - clicking on the image itself does NOT close modal
+===================================================== */
+const modal = document.getElementById('imageModal');
+const modalImg = document.getElementById('modalImage');
+const modalClose = document.getElementById('modalClose');
+
+function openImage(src){
+    modalImg.src = src;
+    modal.classList.add('active');
+}
+
+// close when clicking backdrop (but not when clicking the img)
+modal.addEventListener('click', (e) => {
+  if (e.target === modal) modal.classList.remove('active');
+});
+modalImg.addEventListener('click', (e) => e.stopPropagation());
+modalClose.addEventListener('click', () => modal.classList.remove('active'));
+
+/* =====================================================
+   setRoomImages(mapping)
+   mapping format:
+   {
+     "1": { preview: "url", gallery: ["url1","url2", ...] },
+     "2": { ... },
+     ...
+   }
+   This fills preview images and gallery blocks dynamically.
+=====================================================*/
+function setRoomImages(mapping){
+  if(!mapping || typeof mapping !== 'object') return;
+  Object.keys(mapping).forEach(key => {
+    const id = String(key);
+    const data = mapping[key];
+    // preview (room card)
+    const card = document.querySelector(`.room-card[data-room="${id}"]`);
+    if(card && data.preview){
+      const previewImg = card.querySelector('.room-preview img');
+      if(previewImg) previewImg.src = data.preview;
+      else {
+        const div = card.querySelector('.room-preview') || card;
+        const img = document.createElement('img'); img.src = data.preview; img.alt = `Room ${id}`;
+        div.appendChild(img);
+      }
+    }
+    // gallery
+    const gallery = document.getElementById('gallery'+id);
+    if(gallery && Array.isArray(data.gallery)){
+      gallery.innerHTML = '';
+      data.gallery.forEach((url, idx) => {
+        if(!url) return;
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = `Room ${id} - ${idx+1}`;
+        img.onclick = function(){ openImage(this.src); };
+        gallery.appendChild(img);
+      });
+    }
+  });
+}
+
+/* =====================================================
+   PROJECT SAVE
+===================================================== */
+
+function saveProject(){
+
+    const client =
+        document.getElementById("clientInput")
+        .value.trim();
+
+    const project =
+        document.getElementById("projectInput")
+        .value.trim();
+
+
+    if(client){
+
+        localStorage.setItem(
+            "clientName",
+            client
+        );
+
+        document.getElementById("clientName")
+            .innerText = client;
+
+    }
+
+
+    if(project){
+
+        localStorage.setItem(
+            "projectName",
+            project
+        );
+
+        document.querySelector(".hero h1")
+            .innerHTML =
+            project.toUpperCase() +
+            "<br><span>PROJECT</span>";
+
+    }
+
+
+    alert("Loyiha saqlandi ✓");
+
+}
+
+
+/* =====================================================
+   LOAD PROJECT + populate images on page load
+===================================================== */
+
+function loadProject(){
+  const client = localStorage.getItem("clientName");
+  if(client){
+    document.getElementById("clientName").innerText = client;
+    document.getElementById("clientInput").value = client;
+  }
+
+  const project = localStorage.getItem("projectName");
+  if(project){
+    document.querySelector(".hero h1").innerHTML = project.toUpperCase() + "<br><span>PROJECT</span>";
+    document.getElementById("projectInput").value = project;
+  }
+}
+
+/* =====================================================
+   Provided URLs inserted here — я подчистил и поместил ваши ссылки
+=====================================================*/
+const roomsMapping = {
+  "1": { // Холл
+    preview: "https://i.postimg.cc/L8W7sbzQ/Holl-1.jpg",
+    gallery: [
+      "https://i.postimg.cc/L8W7sbzQ/Holl-1.jpg",
+      "https://i.postimg.cc/MKP3sF34/Holl-2.jpg",
+      "https://i.postimg.cc/76nmSsTc/Holl-3.jpg",
+      "https://i.postimg.cc/DfQtc5KH/Holl-4.jpg"
+    ]
+  },
+  "2": { // Кухня
+    preview: "https://i.postimg.cc/FscThHTW/Kuhna-1.jpg",
+    gallery: [
+      "https://i.postimg.cc/FscThHTW/Kuhna-1.jpg",
+      "https://i.postimg.cc/ydFMJyPX/Kuhna-2.jpg",
+      "https://i.postimg.cc/ncvG6wL6/Kuhna3.jpg",
+      "https://i.postimg.cc/7hqZb6g1/Kuhna-4.jpg"
+    ]
+  },
+  "3": { // Спальня
+    preview: "https://i.postimg.cc/QdF1j4NL/Spal'na-1.jpg",
+    gallery: [
+      "https://i.postimg.cc/QdF1j4NL/Spal'na-1.jpg",
+      "https://i.postimg.cc/5NRQKBBK/Spal'na-2.jpg",
+      "https://i.postimg.cc/TwsXv3CN/Spal'na-3.jpg",
+      "https://i.postimg.cc/DzdZhLXB/Spal'na-4.jpg",
+      "https://i.postimg.cc/zfjJ65mv/Spal'na-5.jpg",
+      "https://i.postimg.cc/PfcdB27L/Spal'na-6.jpg",
+      "https://i.postimg.cc/Y0xfmhZy/Spal'na-7.jpg"
+    ]
+  },
+  "4": { // Санузел
+    preview: "https://i.postimg.cc/wBhVdf2G/Sanuzel-1.jpg",
+    gallery: [
+      "https://i.postimg.cc/wBhVdf2G/Sanuzel-1.jpg",
+      "https://i.postimg.cc/W3NMc2hw/Sanuzel-2.jpg",
+      "https://i.postimg.cc/KzCBkt0M/Sanuzel-3.jpg",
+      "https://i.postimg.cc/8C0r9hgc/Sanuzel-4.jpg",
+      "https://i.postimg.cc/4x4738Jx/Sanuzel-5.jpg",
+      "https://i.postimg.cc/4xBjV3V8/Sanuzel-6.jpg"
+    ]
+  }
+};
+
+/* Run on load: restore project fields and populate images */
+window.addEventListener('load', () => {
+  loadProject();
+  setRoomImages(roomsMapping);
+});
+
+</script>
+
+</body>
+</html>
